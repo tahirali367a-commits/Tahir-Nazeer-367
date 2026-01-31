@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malik Tahir Nazeer 367 GB App</title>
+<style>
+    :root { --glass: rgba(255, 255, 255, 0.1); --border: rgba(255, 255, 255, 0.2); }
+    body { font-family: 'Tahoma', sans-serif; background: linear-gradient(135deg, #0d1a26, #1a2a3a); color: #f0f2f5; margin:0; padding:0; text-align:right; direction:rtl; overflow-x:hidden; }
+    .container { width: 100%; max-width: 500px; margin: 0 auto; padding-bottom:50px; }
+    .screen { display: none; min-height:100vh; animation: fadeIn 0.4s ease; }
+    .screen.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .glass-card { background: var(--glass); backdrop-filter: blur(15px); border:1px solid var(--border); border-radius:0px; margin-bottom:2px; padding:20px; box-shadow:0 4px 15px rgba(0,0,0,0.2); }
+    .profile-section { text-align:center; border-radius:0 0 30px 30px; border-top:none; padding-top:40px; }
+    .profile-img { width:110px; height:110px; border-radius:50%; border:4px solid #ffcc00; object-fit:cover; margin-bottom:15px; }
+    .task-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px; }
+    .task-box { background:var(--glass); backdrop-filter:blur(10px); border:1px solid var(--border); padding:25px 10px; text-align:center; text-decoration:none; color:white; transition:0.3s; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .task-box:active { background:rgba(255,255,255,0.2); }
+    .task-box img { width:45px; height:45px; border-radius:50%; margin-bottom:10px; border:2px solid #ffcc00; }
+    .task-box strong { font-size:0.85em; display:block; line-height:1.3; }
+    .task-box span { font-size:0.7em; color:#ffcc00; margin-top:5px; }
+    .full-btn { width:100%; background:#ffcc00; color:#000; border:none; padding:18px; font-weight:bold; cursor:pointer; font-size:1em; }
+    input { width:85%; padding:15px; margin:10px 0; border-radius:5px; border:1px solid var(--border); background: rgba(0,0,0,0.3); color:white; text-align:center; }
+    table { width:100%; border-collapse:collapse; font-size:0.75em; }
+    th, td { border:1px solid var(--border); padding:10px; text-align:center; }
+    th { background:#ffcc00; color:#000; }
+</style>
+</head>
+<body onload="checkExistingLogin()">
+
+<div class="container">
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="screen active">
+        <div class="glass-card profile-section" style="border-radius:0;">
+            <img src="admin_profile.jpg" class="profile-img" alt="Tahir Nazeer">
+            <h2>Worker Registration</h2>
+            <input type="text" id="w-name" placeholder="Aapka Naam">
+            <input type="email" id="w-email" placeholder="Gmail Address">
+            <input type="number" id="w-phone" placeholder="WhatsApp Number">
+            <button class="full-btn" style="margin-top:20px" onclick="saveAndEnter()">APP MEIN SHAMIL HON</button>
+        </div>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div id="home-screen" class="screen">
+        <div class="glass-card profile-section">
+            <img src="admin_profile.jpg" class="profile-img" id="home-photo">
+            <h3>Tahir Nazeer 367 GB</h3>
+            <p>Khush Amdeed: <span id="user-display" style="color:#ffcc00"></span></p>
+        </div>
+
+        <div class="task-grid">
+            <a href="https://www.youtube.com/@MalikMusicHipHop367G" target="_blank" class="task-box">
+                <img src="admin_profile.jpg">
+                <strong>YouTube Earning</strong>
+                <span>Tahir Nazeer</span>
+            </a>
+            <a href="https://www.resellerclub.com/reseller-hosting" target="_blank" class="task-box">
+                <img src="admin_profile.jpg">
+                <strong>Reseller Task</strong>
+                <span>Tahir Nazeer</span>
+            </a>
+            <a href="https://ads.google.com/home/" target="_blank" class="task-box">
+                <img src="admin_profile.jpg">
+                <strong>Google Ads</strong>
+                <span>Tahir Nazeer</span>
+            </a>
+            <div onclick="openWhatsApp()" class="task-box" style="cursor:pointer">
+                <img src="admin_profile.jpg">
+                <strong>WhatsApp Voice</strong>
+                <span>Tahir Nazeer</span>
+            </div>
+        </div>
+
+        <button class="full-btn" style="background: rgba(255, 255, 255, 0.05); color: #ffcc00; margin-top: 10px;" onclick="showScreen('about-screen')">
+            <strong>Mera About Parhein</strong>
+        </button>
+
+        <div onclick="document.getElementById('admin-input-box').style.display='block'" style="opacity:0.05; height:30px; cursor:pointer;">.</div>
+        <div id="admin-input-box" style="display:none; text-align:center;">
+            <input type="password" id="admin-code" placeholder="Secret Code">
+            <button class="full-btn" style="background:#3498db; color:white;" onclick="checkAdmin()">Admin Login</button>
+        </div>
+    </div>
+
+    <!-- ABOUT SCREEN -->
+    <div id="about-screen" class="screen">
+        <div class="glass-card">
+            <img src="admin_profile.jpg" class="profile-img" style="display:block; margin:auto">
+            <h2 style="text-align:center">About Tahir Nazeer</h2>
+            <p id="about-para" style="font-size:0.95em; line-height:1.8; text-align:justify; color:#ccc;">
+                Assalam walekum. Main hoon Malik Tahir Nazeer 367 GB App. Mujhe banane wale ka naam Tahir Nazeer hai, jin ke walid ka naam Nazeer hai, aur un ke do bhai hain, Qamar aur Summer. Tahir Nazeer ka maujooda pata Main Chowk Imambara hai, aur unka talluq Chak Number 367 Jauk Kale Khan se hai. Mujhe Tahir Nazeer ne din raat jaag kar tayar kiya. Woh khud mazdoori bhi karte rahe aur saath saath mujhe banate rahe. Teen mahine ki musalsal mehnat, sabr aur jad-o-jehad se unhon ne mujhe mukammal kiya. Main sirf ek app nahi hoon, main ek earning platform hoon. Main seekhnay ki dawat bhi deta hoon aur kamai ke mawaqe bhi faraham karta hoon. Mere andar professional earning features, music, songs, funny videos aur jadeed task systems maujood hain, jo Google-based aur doosre bade platforms se juday huay hain. Mera har design, mera har feature, aur meri har line Tahir Nazeer ki soch aur mehnat ka nateeja hai. Main mukammal tor par Tahir Nazeer ke vision mein bani hoon.
+            </p>
+            <button class="full-btn" onclick="showScreen('home-screen')">BACK TO HOME</button>
+        </div>
+    </div>
+
+    <!-- ADMIN SCREEN -->
+    <div id="admin-screen" class="screen">
+        <div class="glass-card" style="overflow-x:auto;">
+            <h2>Admin Control Panel</h2>
+            <table id="admin-table">
+                <thead><tr><th>Naam</th><th>Gmail</th><th>WA</th><th>Balance</th></tr></thead>
+                <tbody id="worker-data-view"></tbody>
+            </table>
+            <br><button class="full-btn" onclick="showScreen('home-screen')">EXIT ADMIN</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgx1dfMhLFF83fLJrm86YKcEQ9KaG49dw8pR2-DYglg-nP3Q09IX9fs8NeaX62FARDWQ/exec";
+
+// SHOW SCREEN FUNCTION
+function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// CHECK LOGIN
+function checkExistingLogin(){
+    const savedName = localStorage.getItem('mtn_user_name');
+    if(savedName){
+        document.getElementById('user-display').innerText = savedName;
+        showScreen('home-screen');
+        playAboutVoice();
+    }
+}
+
+// SAVE AND ENTER
+function saveAndEnter(){
+    const name = document.getElementById('w-name').value;
+    const email = document.getElementById('w-email').value;
+    const phone = document.getElementById('w-phone').value;
+    if(name && email && phone){
+        localStorage.setItem('mtn_user_name', name);
+        document.getElementById('user-display').innerText = name;
+        fetch(SCRIPT_URL,{
+            method:'POST', mode:'no-cors', body:JSON.stringify({name,email,phone})
+        });
+        showScreen('home-screen');
+        playAboutVoice();
+    }else{
+        alert("Meharbani karke details bharein!");
+    }
+}
+
+// ADMIN CHECK
+function checkAdmin(){
+    if(document.getElementById('admin-code').value === "33104"){
+        showScreen('admin-screen');
+        loadWorkerData();
+    }else{
+        alert("Ghalat Code!");
+    }
+}
+
+// LOAD WORKER DATA
+function loadWorkerData(){
+    fetch(SCRIPT_URL)
+    .then(res=>res.json())
+    .then(data=>{
+        let html="";
+        for(let i=1;i<data.length;i++){
+            html += `<tr><td>${data[i][1]}</td><td>${data[i][2]}</td><td>${data[i][3]}</td><td>${data[i][5] || '0.00'}</td></tr>`;
+        }
+        document.getElementById('worker-data-view').innerHTML = html;
+    });
+}
+
+// OPEN WHATSAPP
+function openWhatsApp(){
+    window.open("https://wa.me/923057863310?text=Salam%20Tahir%20Nazeer%20367%2C%20Maine%20Task%20kar%20liya%20hai.");
+}
+
+// AUTO PLAY ABOUT VOICE
+function playAboutVoice(){
+    if('speechSynthesis' in window){
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = document.getElementById('about-para').innerText;
+        msg.lang = "ur-PK";
+        msg.rate = 1;
+        window.speechSynthesis.speak(msg);
+    }
+}
+
+</script>
+</body>
+</html>

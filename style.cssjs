@@ -1,0 +1,129 @@
+/* =======================================================
+// TAHIR NAZEER 367: FINAL DARK CLASSIC / GLASSY STYLE
+// Designed to work with the Single-File index.html structure.
+// ======================================================= */
+
+body {
+    font-family: 'Tahoma', sans-serif;
+    background-color: #0d1a26; /* Deep Dark Background */
+    color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    direction: rtl;
+    padding-bottom: 80px; 
+}
+
+.container {
+    width: 95%; 
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px 0; 
+}
+
+/* --- Screen Switching Setup (Only one screen visible at a time) --- */
+.screen {
+    display: none;
+    min-height: 100vh;
+    animation: fadeIn 0.5s ease-in-out; /* Smooth transition */
+}
+.screen.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Card Styling (The Glassy, Rounded Dabba Look) --- */
+.card {
+    background-color: rgba(26, 42, 58, 0.85); /* Darker Card with transparency (Shisha feel) */
+    backdrop-filter: blur(5px); /* Glass effect */
+    padding: 20px;
+    border-radius: 20px; /* Very Rounded Corners */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); /* Deep Shadow */
+    margin: 15px 10px; 
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+}
+.profile-img { width: 120px; height: 120px; border-radius: 50%; border: 5px solid #ffcc00; }
+.profile-card h1 { color: #ffcc00; } 
+
+
+/* --- ACTION LINKS/BUTTONS (Global Branding Look) --- */
+.action-area { display: flex; flex-direction: column; gap: 0; }
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none; 
+    padding: 15px 18px;
+    border: none;
+    border-radius: 8px; 
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: right; 
+    margin-bottom: 10px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* --- BRANDING SECTION (The Image & Name on every option) --- */
+.btn-branding {
+    display: flex;
+    align-items: center;
+    order: 1; 
+}
+.btn-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    margin-left: 10px;
+    border: 2px solid #fff;
+    flex-shrink: 0;
+}
+.btn-branding span {
+    font-size: 0.8em;
+    color: #f0f2f5;
+    opacity: 0.8;
+}
+.btn strong {
+    flex-grow: 1;
+    text-align: right;
+    order: 2; 
+}
+
+/* --- BUTTON COLORS --- */
+.btn-primary { background-color: #ffcc00; color: #333; } /* Google STR */
+.btn-secondary { background-color: #9b59b6; color: #fff; } /* YouTube/Music */
+.btn-info { background-color: #3498db; color: #fff; } /* Admin Control */
+.btn-about { background-color: #2ecc71; color: #fff; } /* About Button */
+.btn-success { background-color: #075E54; color: #fff; } /* WhatsApp */
+.btn-danger { background-color: #e74c3c; color: #fff; } /* Logout */
+
+
+/* --- ABOUT SCREEN SPECIFIC STYLES (Your Black/White Theme) --- */
+#about-screen {
+    background-color: #000000; /* Pure Black Background */
+    color: #ffffff; /* White Text */
+    padding-top: 20px;
+}
+.about-card-content {
+    background-color: #1a1a1a; /* Dark Card for contrast on Black background */
+    border-top: 5px solid #ffcc00;
+}
+.about-content h2 {
+    color: #ffcc00; 
+    border-bottom: 2px solid #ffcc00;
+}
+.back-button {
+    background-color: #4dc2f6;
+    color: #000;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 8px;
+    margin-top: 30px;
+    display: inline-block;
+    border: none; 
+}

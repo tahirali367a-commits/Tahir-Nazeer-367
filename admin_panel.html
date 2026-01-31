@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>MTN 367 GB - Admin Control</title>
+    <style>
+        body { font-family: 'Tahoma', sans-serif; background: #0d1a26; color: white; text-align: center; direction: rtl; }
+        .admin-box { background: rgba(255,255,255,0.1); backdrop-filter: blur(15px); margin: 50px auto; padding: 30px; width: 90%; max-width: 600px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.2); }
+        input { width: 80%; padding: 15px; margin: 10px 0; border-radius: 8px; border: none; background: #1a2a3a; color: white; text-align: center; font-size: 1.2em; }
+        .btn { background: #ffcc00; color: black; padding: 15px 30px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 85%; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: rgba(0,0,0,0.3); }
+        th, td { border: 1px solid rgba(255,255,255,0.1); padding: 12px; text-align: center; font-size: 0.9em; }
+        th { background: #ffcc00; color: black; }
+        #data-section { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="admin-box" id="login-section">
+    <h2>🔒 Admin Security</h2>
+    <p>Sirf Malik Tahir Nazeer ke liye</p>
+    <input type="password" id="pass" placeholder="Enter Secret Code">
+    <button class="btn" onclick="unlock()">ACCESS DATA</button>
+</div>
+
+<div class="admin-box" id="data-section">
+    <h2 style="color:#ffcc00">Worker Management</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Naam</th>
+                <th>Gmail ID</th>
+                <th>WhatsApp</th>
+                <th>Balance ($)</th>
+            </tr>
+        </thead>
+        <tbody id="rows">
+            <tr><td colspan="4">Data load ho raha hai...</td></tr>
+        </tbody>
+    </table>
+    <br>
+    <button class="btn" style="background:#e74c3c; color:white;" onclick="location.reload()">LOGOUT</button>
+</div>
+
+<script>
+    // Aapki Google Sheet ka URL yahan hai
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbwgx1dfMhLFF83fLJrm86YKcEQ9KaG49dw8pR2-DYglg-nP3Q09IX9fs8NeaX62FARDWQ/exec";
+
+    function unlock() {
+        const code = document.getElementById('pass').value;
+        if(code === "33104") {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('data-section').style.display = 'block';
+            loadData();
+        } else {
+            alert("Ghalat Code! Aap Tahir Nazeer nahi hain.");
+        }
+    }
+
+    function loadData() {
+        fetch(SHEET_URL)
+        .then(res => res.json())
+        .then(data => {
+            let html = "";
+            // i=1 se shuru kiya taake header row nikal jaye
+            for(let i=1; i<data.length; i++) {
+                html += `<tr>
+                    <td>${data[i][1]}</td>
+                    <td>${data[i][2]}</td>
+                    <td>${data[i][3]}</td>
+                    <td>${data[i][5] || '0.00'}</td>
+                </tr>`;
+            }
+            document.getElementById('rows').innerHTML = html;
+        }).catch(e => {
+            document.getElementById('rows').innerHTML = "<tr><td colspan='4'>Sheet connect nahi ho rahi.</td></tr>";
+        });
+    }
+</script>
+</body>
+</html>
